@@ -1,0 +1,59 @@
+[tool.poetry]
+name = "octoprofile-manager"
+version = "1.0.0"
+description = "Senior-level Octobrowser profile management system"
+authors = ["Your Name <you@example.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.109.0"
+uvicorn = {extras = ["standard"], version = "^0.27.0"}
+python-telegram-bot = "^20.7"
+asyncpg = "^0.29.0"
+redis = {extras = ["hiredis"], version = "^5.0.1"}
+aiohttp = "^3.9.1"
+pydantic = "^2.5.3"
+pydantic-settings = "^2.1.0"
+structlog = "^24.1.0"
+prometheus-client = "^0.19.0"
+opentelemetry-api = "^1.22.0"
+opentelemetry-sdk = "^1.22.0"
+opentelemetry-instrumentation-fastapi = "^0.43b0"
+tenacity = "^8.2.3"
+circuitbreaker = "^1.4.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.4.3"
+pytest-asyncio = "^0.21.1"
+pytest-cov = "^4.1.0"
+httpx = "^0.26.0"
+faker = "^22.0.0"
+mypy = "^1.8.0"
+ruff = "^0.1.11"
+black = "^23.12.1"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
